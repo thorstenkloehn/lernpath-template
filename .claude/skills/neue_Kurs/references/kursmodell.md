@@ -6,7 +6,7 @@ anpassen: Nicht passende Themen weglassen, fehlende ergänzen (z. B. Speicherver
 ## Regeln
 - **1 Konzept pro Lektion**, 3–8 Lektionen pro Kapitel, vom Einfachen zum Komplexen.
 - Lektionsordner: `Lektion_NN_<thema>` (klein, ASCII, Unterstriche), Kapitel: `Kapitel_NN_<Thema>`.
-- Ordner bleiben leer, keine Lösungen. Aufgabendatei heißt `aufgabe<endung>`.
+- Ordner enthalten nur `.gitkeep` (damit Git sie trackt), keine Lösungen. Aufgabendatei heißt `aufgabe<endung>`.
 - Jede Lektion knüpft an das Vorwissen des Schülers an (z. B. Bash-Kenntnisse) und nennt das Pendant dazu.
 - `FORTSCHRITT.md`: erste Zeile `**Aktuelle Lektion:**` mit Pfad, dann Checkboxen je Kapitel.
 

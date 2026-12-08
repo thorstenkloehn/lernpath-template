@@ -26,7 +26,7 @@ Kursen gleich, nur die Inhalte unterscheiden sich. Die generischen Dateien komme
 ├── .agents/skills/                        # gleiche Skills für Codex / agy
 ├── .github/{copilot-instructions.md,prompts/,skills/}
 └── kurs/
-    ├── L1_Grundlagen/Kapitel_NN_<Thema>/Lektion_NN_<thema>/     # leere Ordner
+    ├── L1_Grundlagen/Kapitel_NN_<Thema>/Lektion_NN_<thema>/.gitkeep   # nur .gitkeep
     ├── L2_Fortgeschritten/...
     └── L3_Profi/...
 ```
@@ -44,7 +44,7 @@ Kursen gleich, nur die Inhalte unterscheiden sich. Die generischen Dateien komme
    ```
    Das Skript füllt die Platzhalter (`{{NAME}}`, `{{SLUG}}`, `{{EXT}}`, `{{RUN}}`, `{{ZIEL}}`) in
    `vorlage/` und legt Commands, Prompts, Lehrer-Skill, `Ueberprüfen`, AGENTS/CLAUDE/GEMINI,
-   Copilot-Instruktionen und leere `kurs/L1…L3` an. Am Ende listet es offene Platzhalter und TODOs.
+   Copilot-Instruktionen und `kurs/L1…L3` (je mit `.gitkeep`) an. Am Ende listet es offene Platzhalter und TODOs.
 3. **Sprachspezifische Inhalte selbst schreiben.** Gliederung nach
    [references/kursmodell.md](references/kursmodell.md), Inhalte an die Sprache anpassen:
    - `ROADME.md`: Lernpfad L1 (Grundlagen, **1 Konzept pro Lektion**), L2, L3 mit Kapiteln und Lektionen.
@@ -57,20 +57,23 @@ Kursen gleich, nur die Inhalte unterscheiden sich. Die generischen Dateien komme
      ### Kapitel 01: <Titel> (`Kapitel_01_<Thema>`)
      - [ ] `Lektion_01_<thema>` – <Beschreibung>
      ```
-   - `kurs/`: pro Lektion genau ein Ordner `Lektion_NN_<thema>` (leer, ohne Lösungen). Am einfachsten:
-     `bash .claude/skills/aktualisieren_kurs/scripts/aktualisieren.sh <Sprache>` (legt die Ordner aus
-     `FORTSCHRITT.md` an und rendert `KURS.html`).
+   - `kurs/`: für **alle** Lektionen aus `FORTSCHRITT.md` je einen Ordner
+     `kurs/<Stufe>/Kapitel_NN_<Thema>/Lektion_NN_<thema>/` anlegen – ohne Lösungen. Weil Git leere
+     Ordner nicht findet, kommt in jeden Lektionsordner eine leere `.gitkeep`. Am einfachsten:
+     `bash .claude/skills/aktualisieren_kurs/scripts/aktualisieren.sh <Sprache>` (legt fehlende Ordner
+     samt `.gitkeep` aus `FORTSCHRITT.md` an und rendert `KURS.html`).
    - `.claude/skills/<slug>-lehrer/references/bewertungs_kriterien.md`: das `TODO` durch Checklisten L1/L2/L3 mit den Tools der Sprache ersetzen (Linter, Formatter, Tests, Namenskonventionen).
    - `.gitignore`: Build-Artefakte der Sprache.
    - `README.md`, `plan.md`: Kurzfassung angepasst an Sprache und Ziel.
    - Im Haupt-`README.md` die Tabelle **Kurse** um eine Zeile für den neuen Kurs ergänzen.
 4. **Spiegeln:** `.claude/skills/*` nach `.agents/skills/` und `.github/skills/` kopieren (macht auch `aktualisieren.sh`).
-5. **Prüfen:** jede Lektion in `FORTSCHRITT.md` hat einen Ordner; `grep -rn "{{\|TODO(neue_Kurs)" <Sprache>` ohne Treffer.
+5. **Prüfen:** jede Lektion in `FORTSCHRITT.md` hat einen Ordner mit `.gitkeep`
+   (`find <Sprache>/kurs -mindepth 3 -maxdepth 3 -type d -empty` ohne Treffer); `grep -rn "{{\|TODO(neue_Kurs)" <Sprache>` ohne Treffer.
 6. **Zusammenfassen:** Ordner, Anzahl Kapitel/Lektionen, nächster Schritt (`/aufgabe` im neuen Ordner).
    Kein eigenes `git init`: das Repo ist ein Monolith für alle Kurse. Committen und pushen nur auf Wunsch.
 
 ## Regeln
-- Lektionsordner bleiben **leer**; keine Lösungen vorgeben (Spoiler-Verbot gilt auch für den Kursaufbau).
+- Lektionsordner enthalten nur `.gitkeep`; keine Lösungen vorgeben (Spoiler-Verbot gilt auch für den Kursaufbau).
 - Pro Lektion **ein** Konzept, vom Einfachen zum Komplexen; Kapitel 3–8 Lektionen.
 - Antworten und Kursinhalte auf **Deutsch**.
 - Bestehende Kurse niemals verändern.

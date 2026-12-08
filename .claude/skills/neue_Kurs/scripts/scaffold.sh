@@ -17,6 +17,7 @@ DST="$ROOT/$NAME"
 
 mkdir -p "$DST"/{.claude/skills,.claude/commands,.agents/skills,.github/prompts,.github/skills}
 mkdir -p "$DST"/kurs/{L1_Grundlagen,L2_Fortgeschritten,L3_Profi}
+touch "$DST"/kurs/{L1_Grundlagen,L2_Fortgeschritten,L3_Profi}/.gitkeep  # Git trackt keine leeren Ordner
 
 esc() { printf '%s' "$1" | sed -e 's/[\/&|]/\\&/g'; }
 adapt() { # Vorlage kopieren und Platzhalter ersetzen
@@ -53,6 +54,6 @@ for f in AGENTS.md GEMINI.md CLAUDE.md; do adapt "$SRC/$f" "$DST/$f"; done
 adapt "$SRC/copilot-instructions.md" "$DST/.github/copilot-instructions.md"
 
 echo "Gerüst erstellt: $DST"
-echo "Noch zu schreiben: ROADME.md, FORTSCHRITT.md, README.md, plan.md, .gitignore, bewertungs_kriterien.md, kurs/-Lektionsordner"
+echo "Noch zu schreiben: ROADME.md, FORTSCHRITT.md, README.md, plan.md, .gitignore, bewertungs_kriterien.md, kurs/-Lektionsordner (jeweils mit .gitkeep)"
 echo "--- Offene Platzhalter (bitte füllen) ---"
 grep -rn "{{\|TODO(neue_Kurs)" "$DST" || echo "keine"

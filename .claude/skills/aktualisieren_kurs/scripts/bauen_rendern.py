@@ -47,6 +47,9 @@ for k in kapitel_liste:
             ordner.add(os.path.normpath(p))
             if not os.path.isdir(p):
                 os.makedirs(p); neu += 1
+            # Leere Ordner trackt Git nicht: .gitkeep anlegen, solange der Ordner sonst leer ist
+            if not os.listdir(p):
+                open(os.path.join(p, ".gitkeep"), "w").close()
 
 verwaist = []
 for st in stufen:
