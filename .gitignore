@@ -1,0 +1,23 @@
+# Betriebssystem-Dateien
+.DS_Store
+Thumbs.db
+
+# Editoren
+.vscode/
+.idea/
+*.swp
+
+# Lokale Claude-Code-Einstellungen
+.claude/settings.local.json
+
+# Geheimnisse
+.env
+*.pem
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/

@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Rendert vor jedem Commit alle KURS.html neu (aus FORTSCHRITT.md) und nimmt sie in den Commit auf.
+# Aktivieren: git config core.hooksPath .githooks
+ROOT=$(git rev-parse --show-toplevel)
+for f in "$ROOT"/*/FORTSCHRITT.md; do
+  [ -f "$f" ] || continue   # noch kein Kurs vorhanden
+  k=$(basename "$(dirname "$f")")
+  bash "$ROOT/.claude/skills/aktualisieren_kurs/scripts/aktualisieren.sh" "$k" >/dev/null 2>&1 || echo "Warnung: Rendern von $k fehlgeschlagen"
+  [ -f "$ROOT/$k/KURS.html" ] && git add "$ROOT/$k/KURS.html"
+done
+exit 0
