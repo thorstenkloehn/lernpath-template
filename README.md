@@ -101,6 +101,29 @@ Zusätzlich bekommt jeder Kurs beim Anlegen einen eigenen Lehrer-Skill `<slug>-l
 
 `.claude/skills/` ist die Quelle; `aktualisieren_kurs` spiegelt nach `.agents/` und `.github/` (`neue_Kurs` bleibt nur in `.claude/`).
 
+### Empfohlene Sprachmodelle (Stand: Dezember 2026)
+
+Damit der KI-Lehrer das Spoiler-Verbot zuverlässig einhält, präzises Feedback gibt und Kurse didaktisch sauber aufbaut, empfehlen sich folgende Modelle:
+
+| Anbieter | Kurs anlegen & planen (`/neue_kurs`) | Tägliches Lernen (`/aufgabe`, `/frage`, `/loesung`) | Schnelle Aufgaben (`/aktiv`, `/ueberpruefen`, Skripte) |
+| :--- | :--- | :--- | :--- |
+| **Google Gemini** | **Gemini 4 Carbon** *(maximale Tiefe für Kursarchitektur & Lernpfade)* | **Gemini 4 Neon** *(optimale Balance aus Präzision & Tempo)* | **Gemini 4 Hydrogen** *(sehr schnell & effizient)* |
+| **Anthropic Claude** | **Claude Opus 5.5** *(oder **Fable 5.2** für komplexe Spezialkurse)* | **Claude Sonnet 5.5** *(bester Allrounder für den Lernalltag)* | **Claude Haiku 5.5** *(kurze Latenz für schnelle Checks)* |
+
+#### Welches Modell für welchen Skill?
+
+| Skill / Befehl | Aufgabe | Gemini (Antigravity / CLI) | Claude Code |
+| :--- | :--- | :--- | :--- |
+| `neue_Kurs` (`/neue_kurs`) | Kompletten Kurs entwerfen (`ROADME.md`, `FORTSCHRITT.md`, Kriterien) | **Gemini 4 Carbon** *(oder Neon High)* | **Claude Opus 5.5** |
+| `Loesung` (`/loesung`) | Schülercode nach Kriterien prüfen, Feedback geben & Lektion abhaken | **Gemini 4 Neon** *(Medium/High)* | **Claude Sonnet 5.5** *(L3-Profi: Opus 5.5)* |
+| `Frage` (`/frage`) | Gezielte Denkanstöße geben (striktes Spoiler-Verbot) | **Gemini 4 Neon** | **Claude Sonnet 5.5** |
+| `Aufgabe` (`/aufgabe`) | Lektion erklären (max. 20 % Theorie) & Aufgabe stellen | **Gemini 4 Neon** | **Claude Sonnet 5.5** |
+| `Antwort` (`/antwort`) | Idiomatische Musterlösung mit kurzer Erklärung zeigen | **Gemini 4 Neon** | **Claude Sonnet 5.5** |
+| `Aktiv` (`/aktiv`) | Active-Recall-Übung anleiten und aus dem Gedächtnis prüfen | **Gemini 4 Hydrogen** *(oder Neon)* | **Claude Sonnet 5.5** *(oder Haiku 5.5)* |
+| `ueberpruefen` (`/ueberpruefen`) | Deutsche Texte auf Grammatik, Rechtschreibung & Interpunktion prüfen | **Gemini 4 Hydrogen** | **Claude Haiku 5.5** *(oder Sonnet 5.5)* |
+| `aktualisieren_kurs` (`/aktualisieren_kurs`) | Skills spiegeln, Lektionsordner anlegen & `KURS.html` rendern | **Gemini 4 Hydrogen** | **Claude Haiku 5.5** |
+| `bash-run` (`/bash-run`) | `aufgabe.sh` ausführen und Ausgabe/Exit-Code neutral anzeigen | **Gemini 4 Hydrogen** | **Claude Haiku 5.5** |
+
 ## Voraussetzungen
 
 - Eines der oben genannten KI-Tools
